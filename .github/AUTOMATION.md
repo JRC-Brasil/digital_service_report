@@ -27,7 +27,7 @@ Crie um GitHub App na organização (Settings > Developer settings > GitHub Apps
 | Metadata               | Read-only    | Obrigatório pelo GitHub |
 | Workflows              | Read & write | Só se os agentes precisarem alterar arquivos em `.github/workflows/` |
 
-Depois: **Install App** no repositório `ChewieSoft/relatorio_japao` e gere uma **private key** (arquivo `.pem`).
+Depois: **Install App** no repositório `JRC-Brasil/digital_service_report` e gere uma **private key** (arquivo `.pem`).
 
 ### 1.2 Secrets do repositório
 
@@ -69,7 +69,7 @@ formato `<slug-do-app>[bot]`.
 Descubra o slug com:
 
 ```bash
-gh api /repos/ChewieSoft/relatorio_japao/installation --jq '.app_slug'
+gh api /repos/JRC-Brasil/digital_service_report/installation --jq '.app_slug'
 ```
 
 E aplique nos workflows afetados (`po-planning.yml`, `techdev-planning.yml`,
@@ -91,17 +91,17 @@ O arquivo [`labels.yml`](labels.yml) descreve as 6 labels do pipeline, mas é **
 documentação** — nenhum workflow o aplica automaticamente. Sincronize uma vez, manualmente:
 
 ```bash
-gh label create "feature-request"        --repo ChewieSoft/relatorio_japao --color 0E8A16 --description "Pedido de nova feature — dispara o agente de PO" --force
-gh label create "product:relatorio-japao" --repo ChewieSoft/relatorio_japao --color 5319E7 --description "Feature relacionada ao Relatório JRC Brasil" --force
-gh label create "po:approved"            --repo ChewieSoft/relatorio_japao --color 1D76DB --description "Estórias de usuário aprovadas pelo dono do produto — dispara o planejamento técnico" --force
-gh label create "story"                  --repo ChewieSoft/relatorio_japao --color FBCA04 --description "Issue técnica de uma estória de usuário — dispara a implementação automática" --force
-gh label create "qa:ready"               --repo ChewieSoft/relatorio_japao --color 0E8A16 --description "PR revisado e aprovado pelo agente de QA" --force
-gh label create "qa:changes-requested"   --repo ChewieSoft/relatorio_japao --color D93F0B --description "PR com mudanças solicitadas pelo agente de QA" --force
+gh label create "feature-request"        --repo JRC-Brasil/digital_service_report --color 0E8A16 --description "Pedido de nova feature — dispara o agente de PO" --force
+gh label create "product:relatorio-japao" --repo JRC-Brasil/digital_service_report --color 5319E7 --description "Feature relacionada ao Relatório JRC Brasil" --force
+gh label create "po:approved"            --repo JRC-Brasil/digital_service_report --color 1D76DB --description "Estórias de usuário aprovadas pelo dono do produto — dispara o planejamento técnico" --force
+gh label create "story"                  --repo JRC-Brasil/digital_service_report --color FBCA04 --description "Issue técnica de uma estória de usuário — dispara a implementação automática" --force
+gh label create "qa:ready"               --repo JRC-Brasil/digital_service_report --color 0E8A16 --description "PR revisado e aprovado pelo agente de QA" --force
+gh label create "qa:changes-requested"   --repo JRC-Brasil/digital_service_report --color D93F0B --description "PR com mudanças solicitadas pelo agente de QA" --force
 ```
 
 > `gh label clone <origem>` copia labels **de outro repositório para o atual** — não lê o
 > `labels.yml`. Só serve se você já tiver um repositório-modelo com essas labels criadas
-> (ex.: `gh label clone ChewieSoft/relatorio_japao --force`, rodado de dentro de um repo novo).
+> (ex.: `gh label clone JRC-Brasil/digital_service_report --force`, rodado de dentro de um repo novo).
 
 **As labels precisam existir antes do primeiro uso.** Um `gh issue edit --add-label "po:approved"`
 falha se a label não existir, travando o pipeline no gate de aprovação.

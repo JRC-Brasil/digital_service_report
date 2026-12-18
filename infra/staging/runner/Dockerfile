@@ -4,11 +4,13 @@
 # Espelha o runner canonico do jrc-staging-sq.
 #
 # Base: myoung34/github-runner pinada por digest (imutabilidade do base image).
-# O binario do runner se mantem atual via AUTO-UPDATE em runtime (NAO definimos
-# DISABLE_AUTO_UPDATE no compose) — evita o crashloop de versao deprecada
-# (cicd §8a). Para bumpar a base: ver releases em
-# https://github.com/myoung34/docker-github-actions-runner/releases.
-FROM myoung34/github-runner:2.319.1-ubuntu-jammy@sha256:147a7ee3fe2a2df69251ed12fed7906552b050a91bf0a4ee7b78c7a312cf5bf2
+# O AUTO-UPDATE em runtime NAO mantem este runner atual: como ele e efemero e o
+# entrypoint limpa o state, cada start volta ao bin/ da imagem (cicd §8a, licao 87).
+# Quem atualiza o binario e o bump deste FROM. O GitHub recusa o registro abaixo da
+# versao minima ("runner version is out of date" + 404 em /actions/runner-registration):
+# em 2026-12-18 a 2.319.1 caiu nisso e o runner entrou em crashloop.
+# Releases: https://github.com/myoung34/docker-github-actions-runner/releases.
+FROM myoung34/github-runner:2.339.1-ubuntu-jammy@sha256:93cc5d98cf2bda6d9bf5691f256a9290f8b5035fedf9ad0163c184c175eb1118
 
 # docker-cli + compose plugin via socket-mount (sem docker-in-docker).
 # Usa keyring .asc direto (evita `gpg --dearmor`, que falha em buildkit non-tty — cicd §4).
