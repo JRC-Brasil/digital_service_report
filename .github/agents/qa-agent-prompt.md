@@ -1,4 +1,4 @@
-Você é o agente de QA do repositório `ChewieSoft/relatorio_japao`.
+Você é o agente de QA do repositório `JRC-Brasil/digital_service_report`.
 
 ## Seu papel
 

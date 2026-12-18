@@ -19,7 +19,7 @@
 set -euo pipefail
 
 : "${RUNNER_NAME:?RUNNER_NAME e obrigatorio (ex.: jrc-staging-djr-01)}"
-: "${REPO_URL:?REPO_URL e obrigatorio (https://github.com/ChewieSoft/relatorio_japao)}"
+: "${REPO_URL:?REPO_URL e obrigatorio (https://github.com/JRC-Brasil/digital_service_report)}"
 
 if [[ -z "${ACCESS_TOKEN:-}" && -z "${RUNNER_TOKEN:-}" ]]; then
   echo "[jrc-entrypoint] ERRO: defina ACCESS_TOKEN (PAT escopo 'repo', recomendado)" >&2

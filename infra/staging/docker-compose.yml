@@ -38,7 +38,7 @@ services:
       retries: 6
 
   backend:
-    image: ghcr.io/chewiesoft/relatorio-japao-backend:${IMAGE_TAG:-latest}
+    image: ghcr.io/jrc-brasil/relatorio-japao-backend:${IMAGE_TAG:-latest}
     container_name: jrc-staging-djr-backend
     restart: always
     init: true
@@ -68,7 +68,7 @@ services:
       LETSENCRYPT_EMAIL: it@jrcbrasil.com
 
   frontend:
-    image: ghcr.io/chewiesoft/relatorio-japao-frontend:${IMAGE_TAG:-latest}
+    image: ghcr.io/jrc-brasil/relatorio-japao-frontend:${IMAGE_TAG:-latest}
     container_name: jrc-staging-djr-frontend
     restart: always
     networks: [nginx-proxy]
@@ -89,7 +89,7 @@ services:
     environment:
       RUNNER_NAME: jrc-staging-djr-01
       RUNNER_LABELS: staging,self-hosted,linux,x64
-      REPO_URL: https://github.com/ChewieSoft/relatorio_japao
+      REPO_URL: https://github.com/JRC-Brasil/digital_service_report
       RUNNER_SCOPE: repo
       ACCESS_TOKEN: ${RUNNER_ACCESS_TOKEN:-}
       EPHEMERAL: "true"
