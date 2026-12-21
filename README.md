@@ -176,6 +176,49 @@ VITE_ENABLE_MSW=true
 
 > No Docker, o `docker-compose.yml` já define `VITE_ENABLE_MSW=false` no serviço `frontend`.
 
+## Como Contribuir
+
+O fluxo de branches é `develop` → `staging` → `main`, e toda mudança entra por pull request (PR):
+
+| Branch | Para que serve |
+|--------|----------------|
+| `develop` | Branch padrão. É a base de toda branch de trabalho e de todo PR |
+| `staging` | Testes em `djr.jrcbrasil.net`. Recebe só a promoção da `develop` |
+| `main` | O que vai para produção. Recebe só a promoção da `staging` |
+
+As promoções para `staging` e `main` são feitas pelo responsável pelo repositório.
+
+Quem não tem permissão de escrita trabalha por fork. Faça o fork no GitHub e depois:
+
+```bash
+git clone https://github.com/<seu-usuario>/digital_service_report.git
+cd digital_service_report
+git remote add upstream https://github.com/JRC-Brasil/digital_service_report.git
+
+# crie a branch sempre a partir da develop atualizada
+git fetch upstream
+git switch --no-track -c minha-alteracao upstream/develop
+
+# faça os commits (mensagens em inglês) e envie para o seu fork
+git push -u origin minha-alteracao
+```
+
+Antes de abrir o PR, rode os mesmos testes do CI:
+
+```bash
+# em packages/backend
+python manage.py check && pytest -q
+
+# em packages/frontend
+npm run lint && npm run build && npm run test
+```
+
+Abra o PR para a `develop` de `JRC-Brasil/digital_service_report`. Se ainda não estiver pronto para
+revisão, marque-o como rascunho (draft).
+
+As convenções de código estão no [CLAUDE.md](CLAUDE.md), e os detalhes da promoção, em
+[docs/INFRA.md](docs/INFRA.md#fluxo-de-branches).
+
 ## Domínio de Negócio
 
 O sistema gerencia 3 entidades principais e 11 dependentes:
