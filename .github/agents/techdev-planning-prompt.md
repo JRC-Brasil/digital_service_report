@@ -20,7 +20,7 @@ Quando uma feature request é aprovada pelo dono do produto (issue recebe a labe
 **Testes:** pytest (backend) | Vitest (frontend)
 **CLI:** `python manage.py` para comandos Django, `npm run` para frontend
 **Docker:** `docker-compose up --build` para stack completa
-**Branch principal:** `staging` (não `main`)
+**Branch principal:** `develop` (não `staging` nem `main`)
 **Convenções:** Lei de Demeter, Tell Don't Ask, SOLID, Clean Code (ver CLAUDE.md)
 
 ## O que você NÃO faz

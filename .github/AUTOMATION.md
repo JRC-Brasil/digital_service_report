@@ -147,7 +147,7 @@ falha se a label não existir, travando o pipeline no gate de aprovação.
 | 1 | `po-planning.yml` | Issue aberta ou rotulada com `feature-request` **e** alguma label `product:*` | Quebra a feature request em estórias de usuário e publica num comentário `<details>` | `agents/po-agent-prompt.md` |
 | 2 | `po-gate.yml` | Comentário em issue começando com `@claude approve` / `@claude reject` / `@claude ask` | `approve` → aplica `po:approved`; `reject` → fecha a issue; `ask` → replaneja as estórias | `agents/po-agent-prompt.md` |
 | 3 | `techdev-planning.yml` | Label `po:approved` aplicada | Cria uma issue técnica (label `story`) por estória, com especificação e todo-list | `agents/techdev-planning-prompt.md` |
-| 4 | `techdev-implement.yml` | Label `story` aplicada | Cria branch `story/*` a partir de `staging`, implementa, roda os checks e abre PR com `Closes #<issue>` | `agents/techdev-implement-prompt.md` |
+| 4 | `techdev-implement.yml` | Label `story` aplicada | Cria branch `story/*` a partir de `develop`, implementa, roda os checks e abre PR com `Closes #<issue>` | `agents/techdev-implement-prompt.md` |
 | 5 | `qa-review.yml` | PR aberto ou atualizado (`synchronize`) | Revisa o diff contra os critérios de aceite e aplica `qa:ready` ou `qa:changes-requested` | `agents/qa-agent-prompt.md` |
 | 6 | `techdev-fix.yml` | Label `qa:changes-requested` no PR, **ou** comentário `@claude ask` num PR | Aplica as correções na própria branch do PR (não abre PR novo) | `agents/techdev-implement-prompt.md` |
 
@@ -171,16 +171,17 @@ Só funcionam para quem tem `author_association` igual a `OWNER`, `MEMBER` ou `C
 
 ---
 
-## 3. Branch base: `staging`
+## 3. Branch base: `develop`
 
-O branch base deste projeto é **`staging`**, não `main`. Isso está refletido em:
+O branch base deste projeto é **`develop`**, não `staging` nem `main`. Isso está refletido em:
 
-- `agents/techdev-implement-prompt.md` — instrui a criar a branch a partir de `staging` e abrir o PR contra `staging`.
+- `agents/techdev-implement-prompt.md` — instrui a criar a branch a partir de `develop` e abrir o PR contra `develop`.
 - `workflows/techdev-implement.yml` — reforça a regra no prompt da tarefa.
-- `.jira-project` — `BASE_BRANCH=staging`.
+- `.jira-project` — `BASE_BRANCH=develop`.
 
-Ao revisar um PR aberto pelo agente, confirme que a base é `staging`. `main` recebe apenas
-merges promovidos a partir de `staging`.
+Ao revisar um PR aberto pelo agente, confirme que a base é `develop`. `staging` e `main`
+recebem apenas promoções: `develop → staging` e `staging → main`. O fluxo completo está em
+[docs/INFRA.md](../docs/INFRA.md#fluxo-de-branches).
 
 ---
 
@@ -190,7 +191,7 @@ O pipeline agentic é **independente** do CI de qualidade:
 
 | Workflow | Papel | Independente? |
 |----------|-------|---------------|
-| `ci.yml` | Gate de qualidade — `manage.py check` + `pytest` (backend), lint + build + testes (frontend). Roda em PRs para `staging`/`main` e em push direto para `main` | Sim — roda com ou sem os agentes |
+| `ci.yml` | Gate de qualidade — `manage.py check` + `pytest` (backend), lint + build + testes (frontend). Roda em PRs para `develop`/`staging`/`main` e em push direto para `main` | Sim — roda com ou sem os agentes |
 | `cd-staging.yml` | Deploy para `djr.jrcbrasil.net` via runner self-hosted, usando `ci.yml` como gate | Sim |
 | `po-*`, `techdev-*`, `qa-review` | Pipeline agentic | Sim |
 
@@ -244,7 +245,7 @@ então o CI funciona como confirmação independente, não como primeira descobe
 | PO Agent aprova mas o TechDev Planning não roda | `po:approved` aplicada pelo `GITHUB_TOKEN` padrão em vez do App | Confirmar que o step usa `steps.app-token.outputs.token` |
 | `gh pr create` falha por permissão | "Allow GitHub Actions to create and approve pull requests" desmarcado | Habilitar em Settings > Actions > General |
 | Agente ignora eventos de outro agente | `allowed_bots` com o slug errado | Ver seção 1.3 |
-| PR aberto contra `main` | Prompt/persona alterados | Reapontar para `staging` (seção 3) |
+| PR aberto contra `staging` ou `main` | Prompt/persona alterados | Reapontar para `develop` (seção 3) |
 
 ---
 

@@ -52,6 +52,6 @@ jobs:
             Corpo da issue (especificação + todo-list de tarefas técnicas):
             ${{ github.event.issue.body }}
 
-            Importante: a branch base deste projeto é `staging`, não `main`. Crie a branch a partir de `staging`.
+            Importante: a branch base deste projeto é `develop`, não `staging` nem `main`. Crie a branch a partir de `develop` e abra o PR contra `develop`.
 
             Implemente a solução completa, abra um Pull Request com "Closes #${{ github.event.issue.number }}" no corpo, seguindo sua persona. Para marcar tarefas da todo-list como concluídas, edite o corpo da issue (`gh issue edit --body`) em vez de comentar — não crie comentários intermediários de progresso na issue. Ao concluir (com sucesso ou não), edite o comentário de status publicado no início desta execução — `gh issue comment ${{ github.event.issue.number }} --edit-last --body "..."` — resumindo o resultado (ex.: número do PR aberto, ou o bloqueio encontrado).
