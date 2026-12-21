@@ -12,6 +12,29 @@
 O staging usa imagens de producao (gunicorn + nginx) publicadas no GHCR e e entregue
 por um runner self-hosted. Pipeline em `.github/workflows/{ci,cd-staging}.yml`.
 
+## Fluxo de branches
+
+O mesmo fluxo dos outros projetos da JRC Brasil, adotado aqui em 2026-12-21:
+
+```text
+branch de trabalho  →  develop  →  staging  →  main
+                                      ↓          ↓
+                                 cd-staging   produção (ainda não existe)
+```
+
+| Branch | Papel | Ambiente |
+|--------|-------|----------|
+| `develop` | Integração. É a branch default e a base de toda branch de trabalho e de todo PR | Nenhum: o merge não faz deploy |
+| `staging` | Homologação. Recebe só o PR `develop → staging` | `djr.jrcbrasil.net`, pelo `cd-staging.yml` |
+| `main` | O que vai para produção. Recebe só o PR `staging → main`, depois do teste em staging | A decidir: não há ambiente nem workflow de produção |
+
+- **Toda mudança entra por PR.** O ruleset "Require PR on develop, staging and main" bloqueia o
+  push direto nas três; só o papel `admin` do repositório passa por ele.
+- **Promova com merge commit, nunca com squash ou rebase.** Eles recriam os commits com outro SHA, as
+  branches divergem e a promoção seguinte mostra de novo o que já foi promovido.
+- **Correção urgente** que entrar direto em `staging` ou `main` precisa voltar para `develop` por PR,
+  senão a próxima promoção não a contém.
+
 ## Containers
 
 | Container | Imagem | Porta | Descricao |

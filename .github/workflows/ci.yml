@@ -1,11 +1,11 @@
 name: CI
 
-# Gate de qualidade. Roda em PRs para staging/main e em push direto para main
+# Gate de qualidade. Roda em PRs para develop/staging/main e em push direto para main
 # (licao cicd 44: push direto a branch protegido nao deve escapar do gate).
 # Tambem e chamavel (workflow_call) pelo cd-staging.yml como gate de deploy.
 on:
   pull_request:
-    branches: [staging, main]
+    branches: [develop, staging, main]
   push:
     branches: [main]
   workflow_call:

@@ -498,6 +498,7 @@ python manage.py shell
 | Interface do usuario (labels, mensagens) | Portugues (PT-BR) |
 | Documentacao | Portugues (PT-BR) |
 | Commits | Ingles (EN) |
+| Fluxo de branches | `develop` (default, base de toda branch e PR) → `staging` (homologacao, faz deploy) → `main` (producao). Sempre por PR. Ver [docs/INFRA.md](docs/INFRA.md#fluxo-de-branches) |
 | Nomes de modelos Django | PascalCase, singular, ingles |
 | Nomes de campos | snake_case, ingles |
 | URLs da API | kebab-case, plural, ingles |

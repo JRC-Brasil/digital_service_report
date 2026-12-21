@@ -1,8 +1,9 @@
 # Configuracao do projeto Jira para a skill `ticket`.
 # Origem: definido pelo time JRC Brasil (projeto Digital Japan Report).
 # PROJECT/BRANCH_PREFIX = chave do projeto; BOARD = id do quadro (acli jira board search --project DJR);
-# BASE_BRANCH = base de branches e PRs (este repo usa staging como base de integracao).
+# BASE_BRANCH = base de branches e PRs (develop e a default e a base de
+# integracao; o fluxo e develop -> staging -> main, ver docs/INFRA.md).
 PROJECT=DJR
 BOARD=9
 BRANCH_PREFIX=DJR
-BASE_BRANCH=staging
+BASE_BRANCH=develop

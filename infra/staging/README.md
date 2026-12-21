@@ -12,8 +12,8 @@ atras do **nginx-proxy + acme-companion** compartilhado (TLS Let's Encrypt autom
 
 ## Pipeline
 
-- **CI** (`.github/workflows/ci.yml`): PR para `staging`/`main` e push para `main` — lint, build e testes (backend pytest + frontend vitest).
-- **CD** (`.github/workflows/cd-staging.yml`): push para `staging` — gate (CI) -> build/push GHCR -> deploy no runner self-hosted (migracao one-off, smoke, rollback).
+- **CI** (`.github/workflows/ci.yml`): PR para `develop`/`staging`/`main` e push para `main` — lint, build e testes (backend pytest + frontend vitest).
+- **CD** (`.github/workflows/cd-staging.yml`): push para `staging` (na pratica, o merge do PR `develop -> staging`) — gate (CI) -> build/push GHCR -> deploy no runner self-hosted (migracao one-off, smoke, rollback).
 
 ## Pre-requisitos (uma vez)
 
